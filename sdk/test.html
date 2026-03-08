@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseMetrics SDK Test</title>
+  <script src="./pulse.js"></script>
+</head>
+<body style="font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px;">
+
+  <h1>PulseMetrics SDK Test</h1>
+  <p>Open the browser console to see events being tracked.</p>
+
+  <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+    <button onclick="Pulse.track('button_click', { button: 'sign_up' })">
+      Track Sign Up
+    </button>
+    <button onclick="Pulse.track('button_click', { button: 'purchase' })">
+      Track Purchase
+    </button>
+    <button onclick="Pulse.identify('user-neil', { name: 'Neil', plan: 'pro' })">
+      Identify User
+    </button>
+    <button onclick="Pulse.flush()">
+      Force Flush
+    </button>
+  </div>
+
+  <script>
+    // Initialize PulseMetrics
+    Pulse.init('test-project', {
+      server: 'http://localhost:3003'
+    })
+  </script>
+</body>
+</html>
